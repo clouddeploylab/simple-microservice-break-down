@@ -1,19 +1,28 @@
-package dev.sample.userservice.model;
+package dev.sample.productservice.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
 
-import java.util.UUID;
-
-@Builder
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
+@Entity
 public class Product {
-    private UUID productId;
-    private String productName;
-    private double productPrice;
-    private String productDescription;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private double price;
+
+    public Product() {}
+
+    public Product(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public double getPrice() { return price; }
+
+    public void setName(String name) { this.name = name; }
+    public void setPrice(double price) { this.price = price; }
 }

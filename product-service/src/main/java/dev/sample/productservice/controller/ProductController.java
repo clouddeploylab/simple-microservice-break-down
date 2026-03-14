@@ -1,20 +1,16 @@
-package dev.sample.userservice.controller;
+package dev.sample.productservice.controller;
 
-import dev.sample.userservice.dto.ProductResponseDto;
-import dev.sample.userservice.model.Product;
-import dev.sample.userservice.service.ProductService;
-import dev.sample.userservice.service.impl.ProductServiceImpl;
+import dev.sample.productservice.model.Product;
+import dev.sample.productservice.service.ProductService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("api/v1/users")
+@RequestMapping("/api/v1/products")
 @RequiredArgsConstructor
-public class UserRestController {
+public class ProductController {
 
 
     private final ProductService productService;
@@ -22,5 +18,11 @@ public class UserRestController {
     @GetMapping()
     public List<Product> getAllProduct(){
         return productService.getAllProduct();
+    }
+
+
+    @PostMapping()
+    public Product createProduct(@RequestBody Product product){
+        return productService.createProduct(product);
     }
 }
