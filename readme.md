@@ -8,17 +8,17 @@ A microservices-based application built with **Spring Boot 3.5** and **Spring Cl
 
 ```
                           ┌──────────────────┐
-                          │   Config Server   │
-                          │  (port 8888)      │
+                          │   Config Server  │
+                          │  (port 8888)     │
                           │  ← GitHub Repo   │
                           └────────┬─────────┘
                                    │ provides config
                    ┌───────────────┼───────────────┐
                    │               │               │
-           ┌───────▼──────┐ ┌──────▼──────┐       │
-           │ product-svc  │ │  user-svc   │       │
-           │  (port 8383) │ │ (port 8181) │       │
-           └───────▲──────┘ └──────▲──────┘       │
+           ┌───────▼──────┐ ┌──────▼──────┐        │
+           │ product-svc  │ │  user-svc   │        │
+           │  (port 8383) │ │ (port 8181) │        │
+           └───────▲──────┘ └──────▲──────┘        │
                    │               │               │
            ┌───────┴───────────────┴───────┐       │
            │         API Gateway           │       │
