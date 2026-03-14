@@ -1,5 +1,4 @@
-package dev.sample.productservice;
-
+package dev.sample.userservice.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,9 +11,9 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ProductResponse {
-    private UUID id;
+public class Product {
+    private UUID productId;
     private String productName;
-    private String description;
-    private double price;
+    private double productPrice;
+    private String productDescription;
 }
